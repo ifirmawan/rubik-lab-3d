@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f4ef">
+<meta name="description" content="Latihan Rubik 3×3 dengan simulator 3D interaktif dan panduan rumus.">
+<title>Rubik Lab 3D</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="header">
+  <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>rubik<span class="brand-light">lab.</span></span></div>
+  <nav aria-label="Navigasi"><a href="#simulator" class="active">Simulator</a><a href="#guide">Panduan</a></nav>
+  <span class="tag">3 × 3</span>
+</header>
+<main>
+  <div class="intro"><div><h1>Putar. Pahami. Selesaikan.</h1><p>Latihan Rubik 3×3, langsung di layar.</p></div><button id="reset" class="secondary">Reset kubus</button></div>
+  <section id="simulator" class="workspace" aria-label="Simulator Rubik">
+    <div class="sim-card">
+      <div class="sim-top">
+        <div class="mode" role="group" aria-label="Mode interaksi"><button id="turnMode" aria-pressed="true" class="selected">Putar lapisan</button><button id="orbitMode" aria-pressed="false">Putar tampilan</button></div>
+        <button id="viewReset" class="icon-button" aria-label="Reset sudut pandang" title="Reset sudut pandang">⌖</button>
+      </div>
+      <div class="viewer" id="viewer">
+        <canvas id="cube" aria-label="Kubus Rubik 3D. Geser keping untuk memutar lapisan. Geser ruang kosong untuk memutar tampilan. Gunakan tombol arah dan notasi sebagai alternatif."></canvas>
+        <div class="face-key"><span><i data-face-color="U" style="--c:#f9d849"></i>U</span><span><i data-face-color="F" style="--c:#35b875"></i>F</span><span><i data-face-color="R" style="--c:#ed5356"></i>R</span></div>
+        <div class="view-label" id="viewLabel">GESER KEPING / SWIPE</div>
+      </div>
+      <div class="sim-bottom">
+        <div class="hint"><span class="hand" aria-hidden="true">✋</span><span id="hint">Geser keping untuk memutar lapisan. Geser area kosong untuk mengubah sudut pandang.</span></div>
+        <div class="status" id="status" aria-live="polite">Selesai</div>
+      </div>
+      <div class="main-actions">
+        <button id="scramble" class="primary"><span aria-hidden="true">⤨</span> Acak kubus</button>
+        <button id="undo" class="secondary"><span aria-hidden="true">↶</span> Undo</button>
+        <button id="solve" class="secondary"><span aria-hidden="true">✓</span> Selesaikan</button>
+      </div>
+    </div>
+    <aside class="control-card">
+      <div class="control-heading"><h2>Kontrol gerakan</h2><span class="tiny">90° / 180°</span></div>
+      <div class="stats"><div><span>Gerakan</span><strong id="moveCount">0</strong></div><div><span>Waktu latihan</span><strong id="timer">00:00</strong></div></div>
+      <div class="moves" id="moves" aria-label="Tombol putaran"></div>
+      <p class="note">Arah dilihat langsung dari sisi yang diputar. Tahan Shift untuk arah sebaliknya saat memakai keyboard.</p>
+      <div class="history-heading"><h3>Riwayat</h3><button id="clearHistoryView" class="text-button" title="Tampilkan atau sembunyikan gerakan acak">Tampilkan acakan</button></div>
+      <div class="history" id="history" aria-live="polite">Belum ada gerakan.</div>
+    </aside>
+  </section>
+  <section id="guide" class="guide">
+    <div class="section-title"><div><h2>Rumus metode pemula</h2><p>Pelajari tujuh tahap penyelesaian Rubik.</p></div><span class="tiny" id="stepCount">1 / 7</span></div>
+    <div class="guide-layout">
+      <div class="step-list" id="stepList" role="tablist" aria-label="Tahapan"></div>
+      <article class="lesson">
+        <div class="lesson-visual"><div class="lesson-grid" id="lessonGrid" aria-hidden="true"></div><span id="lessonSide"></span></div>
+        <div class="lesson-content"><h3 id="lessonTitle"></h3><p id="lessonDesc"></p><div id="lessonFormula" class="formulas"></div><div class="lesson-nav"><button id="prevStep" class="secondary">Sebelumnya</button><button id="nextStep" class="secondary">Berikutnya</button></div><p class="note">Rumus bekerja jika posisi keping sesuai tahap. Tombol Jalankan mendemonstrasikan urutan pada kubus aktif.</p></div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer>Rubik Lab · Simulator 3×3 untuk belajar dan berlatih.</footer>
+<script src="./cube.js" defer></script>
+</body>
+</html>
